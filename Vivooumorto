@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Vivo ou Morto</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: radial-gradient(circle, #000, #1a001a);
+  color: white;
+}
+
+h1 {
+  color: #c300ff;
+  text-shadow: 0 0 10px purple;
+}
+
+button {
+  display: block;
+  margin: 10px auto;
+  padding: 12px;
+  width: 240px;
+  border-radius: 10px;
+  border: none;
+  background: #8000ff;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #a64dff;
+}
+
+#codigoBox {
+  display: none;
+  margin-top: 20px;
+}
+
+input {
+  width: 320px;
+  padding: 10px;
+  text-align: center;
+  border-radius: 10px;
+  border: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>☠️ Vivo ou Morto</h1>
+<h3>Errou = GAME OVER 😈</h3>
+
+<h2 id="nome"></h2>
+
+<div id="opcoes">
+  <button onclick="responder('Vivo')">Vivo</button>
+  <button onclick="responder('Morto')">Morto</button>
+</div>
+
+<h3 id="pontos">Pontos: 0</h3>
+<h2 id="resultado"></h2>
+
+<div id="codigoBox">
+  <h2>🎁 Código Secreto:</h2>
+  <input id="codigo" value="abaixa não faz xixi na cama" readonly>
+  <br><br>
+  <button onclick="copiarCodigo()">📋 Copiar Código</button>
+</div>
+
+<div id="restartBox" style="display:none;">
+  <button onclick="reiniciar()">🔄 Jogar Novamente</button>
+</div>
+
+<script>
+
+let pontos = 0;
+let atual = 0;
+
+const pessoas = [
+  { nome: "Silvio Santos", status: "Vivo" },
+  { nome: "Pelé", status: "Morto" },
+  { nome: "Neymar", status: "Vivo" },
+  { nome: "Michael Jackson", status: "Morto" },
+  { nome: "Anitta", status: "Vivo" },
+  { nome: "Chadwick Boseman", status: "Morto" },
+  { nome: "Madonna", status: "Vivo" },
+  { nome: "Elvis Presley", status: "Morto" },
+  { nome: "Tony Ramos", status: "Vivo" },
+  { nome: "Marília Mendonça", status: "Morto" }
+];
+
+function carregar() {
+  document.getElementById("nome").innerText = pessoas[atual].nome;
+}
+
+function responder(opcao) {
+  let correta = pessoas[atual].status;
+
+  if (opcao === correta) {
+    pontos++;
+    document.getElementById("resultado").innerText = "✅ Acertou!";
+    document.getElementById("pontos").innerText = "Pontos: " + pontos;
+
+    atual++;
+
+    if (atual >= pessoas.length) {
+      venceu();
+      return;
+    }
+
+    setTimeout(() => {
+      document.getElementById("resultado").innerText = "";
+      carregar();
+    }, 800);
+
+  } else {
+    gameOver();
+  }
+}
+
+function gameOver() {
+  document.getElementById("resultado").innerText =
+    "💀 GAME OVER! Você fez " + pontos + " pontos.";
+  document.getElementById("opcoes").style.display = "none";
+  document.getElementById("restartBox").style.display = "block";
+}
+
+function venceu() {
+  document.getElementById("resultado").innerText = "🔥 Você venceu!";
+  document.getElementById("opcoes").style.display = "none";
+  document.getElementById("codigoBox").style.display = "block";
+}
+
+function reiniciar() {
+  pontos = 0;
+  atual = 0;
+
+  document.getElementById("pontos").innerText = "Pontos: 0";
+  document.getElementById("resultado").innerText = "";
+  document.getElementById("opcoes").style.display = "block";
+  document.getElementById("restartBox").style.display = "none";
+  document.getElementById("codigoBox").style.display = "none";
+
+  carregar();
+}
+
+function copiarCodigo() {
+  let input = document.getElementById("codigo");
+  input.select();
+  document.execCommand("copy");
+  alert("Código copiado!");
+}
+
+carregar();
+
+</script>
+
+</body>
+</html>
